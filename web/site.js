@@ -266,3 +266,8 @@ d.querySelectorAll('.ab-h,.rise').forEach(function(x){io.observe(x)})})();
 t.forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-kc-tab');
 t.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
 d.querySelectorAll('[data-kc-doel]').forEach(function(c){c.hidden=c.getAttribute('data-kc-doel')!==k;if(!c.hidden)c.classList.add('in','zien')})})})})();
+
+/* farmers-lead: Lead naar Meta na een gelukte aanvraag, alleen als de bezoeker cookies accepteerde (dan bestaat fbq) */
+(function(){var f=window.fetch;if(!f||document.querySelector('script[src*="lp.js"]'))return;window.fetch=function(u,o){var p=f.apply(this,arguments);
+try{if(/\/api\/lp\.php/.test(String(u))&&o&&o.method==='POST'){var b={};try{b=JSON.parse(o.body)}catch(e){}
+p.then(function(r){if(r.ok&&window.fbq)fbq('track','Lead',{content_name:b.formulier||'Website'},b.aanvraag_id?{eventID:b.aanvraag_id}:undefined)},function(){})}}catch(e){}return p}})();
