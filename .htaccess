@@ -1,4 +1,12 @@
 # Farmers website: snelheid en beveiliging (zelfde regels als social-clips.nl)
+# Altijd naar https://farmersagency.nl (zonder www), één adres voor Google
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://farmersagency.nl%{REQUEST_URI} [L,R=301]
+</IfModule>
+
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml application/xml text/xml text/plain
 </IfModule>
